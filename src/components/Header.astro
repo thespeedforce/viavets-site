@@ -1,0 +1,42 @@
+---
+import { logo, nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function current(href: string) {
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<div class="rule"></div>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/" aria-label="Veteran Impact Alliance, home">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+    </a>
+    <nav aria-label="Primary">
+      <input class="nav-check" id="nav-toggle" type="checkbox" />
+      <label class="nav-toggle" for="nav-toggle">
+        <span class="nav-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-open">Menu</span>
+        <span class="nav-close">Close</span>
+      </label>
+      <ul class="nav-list">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={{ "nav-cta": item.cta }}
+                aria-current={current(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

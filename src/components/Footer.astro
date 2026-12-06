@@ -1,0 +1,59 @@
+---
+import { logo, nav } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="footer-motto">
+    <div class="wrap">
+      <p>
+        Train <span class="sep" aria-hidden="true">/</span>
+        <span class="visually-sr">, </span>
+        Fund <span class="sep" aria-hidden="true">/</span>
+        <span class="visually-sr">, </span>
+        Support
+      </p>
+    </div>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Veteran Impact Alliance, home">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+      </a>
+      <p class="legal">
+        <strong>Veteran Impact Alliance is in formation.</strong> VIA is not yet incorporated, is not a 501(c)(3), and is not accepting donations.
+      </p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/divisions">Divisions</a></li>
+        <li><a href="/programs">Programs</a></li>
+        <li><a href="/privacy">Privacy notice</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Organizations</h2>
+      <ul>
+        <li><a href="/for-posts">Request a consultation</a></li>
+        <li><a href="/get-involved">Get involved</a></li>
+        <li><a href="/donate">Donate (not open)</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .visually-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

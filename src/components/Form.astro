@@ -1,0 +1,118 @@
+---
+import { formEndpoint, netlifyForms, siteUrl } from "../data/site";
+
+interface Field {
+  name: string;
+  label: string;
+  type: "text" | "email" | "textarea" | "select" | "checkboxes";
+  required?: boolean;
+  autocomplete?: string;
+  options?: string[];
+  hint?: string;
+}
+
+interface Props {
+  name: string;
+  subject: string;
+  submitLabel: string;
+  fields: Field[];
+}
+
+const { name, subject, submitLabel, fields } = Astro.props;
+const action = netlifyForms ? "/thanks" : formEndpoint;
+---
+
+<form
+  class="form"
+  name={name}
+  method="POST"
+  action={action}
+  data-netlify={netlifyForms ? "true" : undefined}
+  data-netlify-honeypot={netlifyForms ? "bot-field" : undefined}
+>
+  {netlifyForms && <input type="hidden" name="form-name" value={name} />}
+  {
+    !netlifyForms && (
+      <>
+        <input type="hidden" name="_subject" value={subject} />
+        <input type="hidden" name="_next" value={`${siteUrl}/thanks`} />
+      </>
+    )
+  }
+  <p class="hp">
+    <label>
+      Leave this field empty
+      <input name={netlifyForms ? "bot-field" : "_gotcha"} tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+  {
+    fields.map((field) => (
+      <div>
+        {field.type !== "checkboxes" && (
+          <label for={`${name}-${field.name}`}>
+            {field.label}
+            {field.required && (
+              <span class="req" aria-hidden="true">
+                {" "}
+                *
+              </span>
+            )}
+          </label>
+        )}
+        {field.hint && <p class="fine">{field.hint}</p>}
+        {field.type === "textarea" ? (
+          <textarea
+            id={`${name}-${field.name}`}
+            name={field.name}
+            required={field.required}
+            autocomplete={field.autocomplete}
+            rows={6}
+          />
+        ) : field.type === "checkboxes" ? (
+          <fieldset class="choice-set">
+            <legend>
+              {field.label}
+              {field.required && (
+                <span class="req" aria-hidden="true">
+                  {" "}
+                  *
+                </span>
+              )}
+            </legend>
+            {field.options?.map((option) => (
+              <label class="check">
+                <input type="checkbox" name={field.name} value={option} />
+                <span>{option}</span>
+              </label>
+            ))}
+          </fieldset>
+        ) : field.type === "select" ? (
+          <select id={`${name}-${field.name}`} name={field.name} required={field.required} autocomplete={field.autocomplete}>
+            <option value="">Select one</option>
+            {field.options?.map((option) => (
+              <option value={option}>{option}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            id={`${name}-${field.name}`}
+            name={field.name}
+            type={field.type}
+            required={field.required}
+            autocomplete={field.autocomplete}
+          />
+        )}
+      </div>
+    ))
+  }
+  <div>
+    <label class="check" for={`${name}-privacy`}>
+      <input id={`${name}-privacy`} name="privacy" type="checkbox" value="agreed" required />
+      <span>I have read the <a href="/privacy">privacy notice</a> and agree to VIA using this information to respond.</span>
+    </label>
+  </div>
+  <p class="fine">Please do not include Social Security numbers, medical details, or other sensitive personal information. This form does not accept payments or donations.</p>
+  <div>
+    <button class="btn" type="submit">{submitLabel}</button>
+  </div>
+</form>
