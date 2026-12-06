@@ -70,7 +70,7 @@ export const logo = {
   src: "/brand/via-logo.jpg",
   width: 1200,
   height: 600,
-  alt: "Veteran Impact Alliance logo. Large letters V, I, and A, with a white star on the olive I, the full name, and the motto Train, Fund, Support.",
+  alt: "Veteran Impact Alliance logo. Large letters V, I, and A, with a white star on the olive I, the full name, and the motto Empower, Fund, Support.",
 };
 
 export const nav = [
