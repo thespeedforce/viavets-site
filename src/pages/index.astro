@@ -6,6 +6,8 @@ import {
   consultationAreas,
   divisions,
   founder,
+  homeHero,
+  howViaHelps,
   logo,
   motto,
   officerRoles,
@@ -18,16 +20,14 @@ import {
 
 <Base
   title="Veteran Impact Alliance"
-  description="Veteran Impact Alliance helps posts write grants and generate revenue, and works alongside officers to strengthen every role. VIA is in formation. No funding is promised."
+  description="Veteran Impact Alliance is a comprehensive partner for every facet of post operations, working alongside officers and never replacing them. VIA is in formation. No funding is promised."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="slash" aria-hidden="true"></span>{positioning}</p>
-        <h1>Help posts write grants and generate revenue.</h1>
-        <p class="lede">
-          VIA works alongside the officers of a post or chapter. A central aim is to help find grants, write and submit applications with the post, and build revenue through events, hall rentals, sponsorships, and fundraising. A consultation also looks at leadership, membership, finances, facilities, operations, programs, and community presence. You leave with written findings and a practical roadmap.
-        </p>
+        <h1>{homeHero.title}</h1>
+        <p class="lede">{homeHero.lede}</p>
         <p>No fee is set on this site, and no funding is promised. Officers keep their authority. VIA does not replace them.</p>
         <div class="actions">
           <a class="btn" href="/for-posts#request">Request a post consultation</a>
@@ -47,31 +47,30 @@ import {
   </div>
 
 
-  <section class="section" aria-labelledby="grants-heading">
+  <section class="section" id="help" aria-labelledby="help-heading">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Grants and revenue</p>
-        <h2 id="grants-heading">Find grants. Write them together. Build new revenue.</h2>
-        <p>This is a core part of how VIA helps posts strengthen the way they work. The post approves every submission and keeps control of every dollar. Nothing here is a promise of funding or a new revenue stream.</p>
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>How VIA helps</p>
+        <h2 id="help-heading">Support across every part of the post.</h2>
+        <p>VIA is a comprehensive partner, not a single-service shop. Each area below is part of the same offer: work done alongside the officers, who keep their authority.</p>
       </div>
-      <div class="grid-3">
-        <article class="panel">
-          <h3>Finding grants</h3>
-          <p>Help identifying grant opportunities that fit the post’s work and what it already does for veterans.</p>
-        </article>
-        <article class="panel">
-          <h3>Writing and submitting</h3>
-          <p>Drafting applications and submitting them alongside the officers. VIA works with the post; it does not take the process over.</p>
-        </article>
-        <article class="panel">
-          <h3>Generating revenue</h3>
-          <p>Practical ideas the post can use, such as events, hall rentals, sponsorships, and fundraising, and making more of assets the post already has.</p>
-        </article>
+      <div class="cover-grid">
+        {
+          howViaHelps.map((area) => (
+            <article class="card">
+              <h3>{area.name}</h3>
+              <p>{area.text}</p>
+              <a class="more" href={area.href}>
+                {area.linkLabel}
+              </a>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="roles-heading" style="padding-top: 0;">
+  <section class="section" id="roles" aria-labelledby="roles-heading" style="padding-top: 0;">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Support for every role</p>
@@ -91,12 +90,12 @@ import {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="assets-heading" style="padding-top: 0;">
+  <section class="section" id="assets" aria-labelledby="assets-heading" style="padding-top: 0;">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Revenue alongside grants</p>
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Revenue and assets</p>
         <h2 id="assets-heading">Make the most of your post’s assets.</h2>
-        <p>Grants are one path. Another is helping the post get more from what it already has. The officers stay in charge of every decision.</p>
+        <p>Another part of the work is helping the post get more from what it already has. The officers stay in charge of every decision.</p>
       </div>
       <div class="cover-grid">
         {
@@ -107,6 +106,30 @@ import {
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="grants" aria-labelledby="grants-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Grants and funding</p>
+        <h2 id="grants-heading">Find grants. Write them together. Build new revenue.</h2>
+        <p>Grants and revenue are one part of how VIA helps posts. The post approves every submission and keeps control of every dollar. Nothing here is a promise of funding or a new revenue stream.</p>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>Finding grants</h3>
+          <p>Help identifying grant opportunities that fit the post’s work and what it already does for veterans.</p>
+        </article>
+        <article class="panel">
+          <h3>Writing and submitting</h3>
+          <p>Drafting applications and submitting them alongside the officers. VIA works with the post; it does not take the process over.</p>
+        </article>
+        <article class="panel">
+          <h3>Generating revenue</h3>
+          <p>Practical ideas the post can use, such as events, hall rentals, sponsorships, and fundraising, and making more of assets the post already has.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -217,7 +240,7 @@ import {
       <Notice />
       <div>
         <h2 id="next-heading">Start with a consultation.</h2>
-        <p class="lede">An officer, or someone the post authorizes, can request it. VIA will follow up for an intake call. That conversation is a way to begin work on grants, revenue, and strengthening officer roles. Nothing on that form is a grant application, a fee, or a promise of funding.</p>
+        <p class="lede">An officer, or someone the post authorizes, can request it. VIA will follow up for an intake call. That conversation is a way to begin work across the post’s operations, including grants, revenue, and strengthening officer roles. Nothing on that form is a grant application, a fee, or a promise of funding.</p>
         <div class="actions">
           <a class="btn" href="/for-posts#request">Request a post consultation</a>
           <a class="btn btn-ghost" href="/contact">Other questions</a>

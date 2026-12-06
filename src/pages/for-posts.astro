@@ -2,17 +2,17 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Form from "../components/Form.astro";
-import { audiences, consultationAreas, officerRoles, postAssets, promise } from "../data/site";
+import { audiences, consultationAreas, officerRoles, postAssets, postsHero, promise } from "../data/site";
 ---
 
 <Base
   title="Request a post consultation"
-  description="VIA helps posts find grants, write and submit applications, and generate revenue through events, rentals, sponsorships, and fundraising. Request a consultation. No funding is promised."
+  description="VIA works alongside officers to support every part of a post, including grant writing and revenue. Request a consultation. No funding is promised."
 >
   <PageHero
     eyebrow="For posts and chapters"
-    title="Grant writing, revenue, and stronger officer teams."
-    lede="VIA works alongside your officers. Together you can find grants, write and submit applications, and develop revenue through events, hall rentals, sponsorships, fundraising, and making more of the post’s assets. A consultation gives the post a written picture and a practical path. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time."
+    title={postsHero.title}
+    lede={postsHero.lede}
     crumbs={[{ label: "Post consultation" }]}
   />
 

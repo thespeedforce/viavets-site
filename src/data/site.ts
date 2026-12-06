@@ -1,8 +1,9 @@
 /**
  * Public site copy for Veteran Impact Alliance.
  * Wording follows the November 2026 master brand packet (v2), updated in
- * December 2026 at the founder’s direction to emphasize grant writing, revenue
- * generation, and empowering officers in their roles (not a training frame).
+ * December 2026 at the founder’s direction to present VIA as a comprehensive
+ * partner for every facet of post operations, with grant writing and revenue
+ * as part of that work, and to empower officers in their roles (not a training frame).
  *
  * Do not add statistics, partners, testimonials, team members, addresses,
  * phone numbers, prices, or tax-exempt claims. Search this file for TODO.
@@ -130,6 +131,61 @@ export const postAssets = [
   {
     name: "Advertising",
     text: "Help getting the word out so more members and neighbors know what the post offers.",
+  },
+] as const;
+
+export const homeHero = {
+  title: "A comprehensive partner for every facet of post operations.",
+  lede: "VIA works alongside the officers of a post or chapter. It is built to help with the whole operation: officer roles and leadership, finances and bookkeeping, canteen and facility operations, membership and communication, revenue and asset use, grants and funding, and technology. A consultation looks at the post as a whole. You leave with written findings and a practical roadmap.",
+};
+
+export const postsHero = {
+  title: "Support for every part of your post.",
+  lede: "VIA works alongside your officers on the whole operation. Grants and revenue are a core part of that work: together you can find grants, write and submit applications, and develop revenue through events, hall rentals, sponsorships, fundraising, and making more of the post’s assets. A consultation gives the post a written picture and a practical path. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time.",
+};
+
+export const howViaHelps = [
+  {
+    name: "Officer roles and leadership",
+    text: "Tools and resources that strengthen officers in the chairs they already hold, and help the leadership team work better together.",
+    href: "#roles",
+    linkLabel: "Support for every role",
+  },
+  {
+    name: "Finances and bookkeeping",
+    text: "Help streamlining how the post tracks money, keeps the books, and runs everyday financial processes, with officers in control of every dollar.",
+    href: "/divisions/solutions",
+    linkLabel: "About VIA Solutions",
+  },
+  {
+    name: "Canteen and facility operations",
+    text: "Help with canteen operations—pricing, inventory, and service—and with making the building work well for the post.",
+    href: "#roles",
+    linkLabel: "Canteen and house committee roles",
+  },
+  {
+    name: "Membership and communication",
+    text: "Help reaching members, welcoming new ones, and communicating clearly as the face of the post.",
+    href: "#roles",
+    linkLabel: "Support for every role",
+  },
+  {
+    name: "Revenue and asset use",
+    text: "Help getting more from what the post already has: its location, building, advertising, and activities such as bingo and raffles, run well and within the rules.",
+    href: "#assets",
+    linkLabel: "Make the most of your post’s assets",
+  },
+  {
+    name: "Grants and funding",
+    text: "Help finding grants that fit the post’s work, and writing and submitting applications alongside the officers. No funding is promised.",
+    href: "#grants",
+    linkLabel: "Grants and funding",
+  },
+  {
+    name: "Technology",
+    text: "Help with websites, communications, and everyday digital tools the post controls.",
+    href: "/divisions/digital",
+    linkLabel: "About VIA Digital",
   },
 ] as const;
 
