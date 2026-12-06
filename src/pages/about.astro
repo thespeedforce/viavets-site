@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Notice from "../components/Notice.astro";
+import { audiences, founder, mission, promise, values, vision } from "../data/site";
+---
+
+<Base
+  title="About"
+  description="VIA is in formation to strengthen veteran-serving organizations through training, funding support, operations, and partnerships. Founded by Jake Whetstone."
+>
+  <PageHero
+    eyebrow="About VIA"
+    title="A support partner for the organizations that serve veterans."
+    lede="VIA is being developed as a national effort, organized in Florida, for posts and nonprofits that already carry the work."
+    crumbs={[{ label: "About" }]}
+  />
+  <article class="prose">
+    <div class="wrap-narrow">
+      <h2>Mission</h2>
+      <p>{mission}</p>
+      <h2>Vision</h2>
+      <p>{vision}</p>
+      <h2>How VIA shows up</h2>
+      <p>{promise}</p>
+      <p>
+        The path is straightforward: begin with an organizational assessment, agree on a written improvement plan, deliver the work that was agreed, and measure what changed. Programs will be phased in as funding and staffing permit.
+      </p>
+      <h2>Values</h2>
+      <ul class="value-list">
+        {
+          values.map((value) => (
+            <li>
+              <h3>{value.name}</h3>
+              <p>{value.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <h2>Who VIA intends to serve</h2>
+      <ul class="plain-list">
+        {audiences.map((audience) => <li>{audience}</li>)}
+      </ul>
+      <p>These are intended audiences. They are not confirmed partners, and VIA does not speak for them.</p>
+      <h2>Founder</h2>
+      <p>{founder.summary}</p>
+      <p>{founder.detail}</p>
+      <h2>Formation</h2>
+      <p>
+        Veteran Impact Alliance is in formation. The plan is a single Florida nonprofit corporation. Articles have not been confirmed filed. VIA does not have an IRS determination, does not claim 501(c)(3) status, and is not accepting donations.
+      </p>
+      <p>
+        VIA Foundation, named among the six divisions, is an internal program in that same design. It is not a second corporation.
+      </p>
+      <Notice />
+    </div>
+  </article>
+</Base>

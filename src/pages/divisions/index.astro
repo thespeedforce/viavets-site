@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { divisions } from "../../data/site";
+---
+
+<Base
+  title="Divisions"
+  description="VIA’s six divisions: Academy, Funding, Solutions, Connect, Digital, and Foundation. One organization in formation, organized around train, fund, and support."
+>
+  <PageHero
+    eyebrow="Divisions"
+    title="Six divisions. One mission."
+    lede="Train, fund, and support, held inside one nonprofit being formed. None of these divisions is a separate company, and none is taking clients or grants yet."
+    crumbs={[{ label: "Divisions" }]}
+  />
+  <section class="section">
+    <div class="wrap card-grid six">
+      {
+        divisions.map((division) => (
+          <article class="card">
+            <span class="kicker">{division.pillar}</span>
+            <h2>{division.name}</h2>
+            <p>{division.intent}</p>
+            <a class="more" href={`/divisions/${division.slug}`}>
+              Read {division.name}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>

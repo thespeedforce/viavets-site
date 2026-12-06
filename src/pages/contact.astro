@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Form from "../components/Form.astro";
+---
+
+<Base
+  title="Contact"
+  description="Contact Veteran Impact Alliance. The organization is in formation and does not publish a phone number or office address. Use the form."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Write to VIA."
+    lede="Use this form for a general question. Posts looking for support should use the organization form so the request has the detail VIA needs."
+    crumbs={[{ label: "Contact" }]}
+  />
+  <article class="prose">
+    <div class="wrap-narrow">
+      <p>
+        VIA does not publish a phone number or a street address. Mail and a public email will be added when there is an official one to publish.
+      </p>
+      <p><a href="/for-posts#request">Request a post consultation</a></p>
+      <Form
+        name="contact"
+        subject="VIA contact"
+        submitLabel="Send"
+        fields={[
+          { name: "name", label: "Your name", type: "text", required: true, autocomplete: "name" },
+          { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
+          { name: "organization", label: "Organization, if any", type: "text", autocomplete: "organization" },
+          { name: "message", label: "Message", type: "textarea", required: true },
+        ]}
+      />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { divisions, type Division } from "../../data/site";
+
+export function getStaticPaths() {
+  return divisions.map((division) => ({
+    params: { slug: division.slug },
+    props: { division },
+  }));
+}
+
+interface Props {
+  division: Division;
+}
+
+const { division } = Astro.props;
+const others = divisions.filter((item) => item.slug !== division.slug);
+---
+
+<Base title={division.name} description={`${division.name}: ${division.intent} VIA is in formation. This division is not yet taking engagements.`}>
+  <PageHero
+    eyebrow={division.pillar}
+    title={division.name}
+    lede={division.intent}
+    crumbs={[{ href: "/divisions", label: "Divisions" }, { label: division.name }]}
+  />
+  <article class="prose">
+    <div class="wrap-narrow">
+      <p>{division.summary} The description below is the intended design. It is not a current offer, a price list, or a guarantee of funding.</p>
+      {
+        division.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+      <h2>Other divisions</h2>
+      <div class="related">
+        {others.map((item) => (
+          <a class="btn btn-ghost" href={`/divisions/${item.slug}`}>
+            {item.name}
+          </a>
+        ))}
+      </div>
+      <p style="margin-top: 1.5rem;"><a href="/for-posts#request">Request a post consultation</a></p>
+    </div>
+  </article>
+</Base>
