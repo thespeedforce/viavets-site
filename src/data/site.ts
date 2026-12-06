@@ -1,7 +1,8 @@
 /**
  * Public site copy for Veteran Impact Alliance.
- * Wording follows the November 2026 master brand packet (v2), which controls
- * where it differs from the earlier brand and launch packet.
+ * Wording follows the November 2026 master brand packet (v2), updated in
+ * December 2026 at the founder’s direction to emphasize grant writing, revenue
+ * generation, and empowering officers in their roles (not a training frame).
  *
  * Do not add statistics, partners, testimonials, team members, addresses,
  * phone numbers, prices, or tax-exempt claims. Search this file for TODO.
@@ -11,7 +12,7 @@ export const siteUrl = "https://viavets.org";
 export const siteName = "Veteran Impact Alliance";
 export const shortName = "VIA";
 export const positioning = "We serve those who serve veterans.";
-export const motto = ["Train", "Fund", "Support"] as const;
+export const motto = ["Empower", "Fund", "Support"] as const;
 
 /**
  * TODO: Form delivery.
@@ -81,26 +82,26 @@ export const nav = [
 ] as const;
 
 export const consultationAreas = [
-  { name: "Leadership", text: "Officers, committees, meetings, and who is ready to take the next role." },
-  { name: "Membership", text: "Who belongs, who has drifted, and how new members are welcomed." },
-  { name: "Finances", text: "How money is tracked, what is restricted, and whether the post is grant-ready." },
-  { name: "Facilities", text: "Safety, access, and whether the building can support charitable work." },
-  { name: "Operations", text: "The routines, volunteers, and records that keep the post running." },
-  { name: "Programs", text: "What the post already does for veterans, and what has stalled." },
-  { name: "Community presence", text: "How the town sees the post, and who it is not yet reaching." },
+  { name: "Leadership", text: "Officers, committees, meetings, and how to get the most out of each position." },
+  { name: "Membership", text: "Who belongs, how members stay involved, and how new members are welcomed." },
+  { name: "Finances", text: "How money is tracked, what is restricted, and how the post can pursue grants and other revenue." },
+  { name: "Facilities", text: "Safety, access, and how the building can support the post’s work for veterans." },
+  { name: "Operations", text: "The routines, volunteers, and records that keep the post running, and where a modern update would help." },
+  { name: "Programs", text: "What the post already does for veterans, and what it wants to grow." },
+  { name: "Community presence", text: "How the town sees the post, and who it is ready to reach." },
 ] as const;
 
 export const mission =
-  "Strengthen veteran-serving organizations through leadership development, financial resources, operational support and strategic partnerships.";
+  "Strengthen veteran-serving organizations by empowering officers in their roles, helping posts write grants and generate revenue, and providing operational resources and strategic partnerships.";
 
 export const vision =
   "A thriving national network of veteran organizations with the resources, knowledge and infrastructure to serve future generations.";
 
 export const aboutLead =
-  "Veteran Impact Alliance is being developed to strengthen the organizations that serve America’s veterans. Through training, funding support and operational resources, VIA aims to help veteran nonprofits build effective leadership, improve financial sustainability and expand community impact.";
+  "Veteran Impact Alliance is being developed to strengthen the organizations that serve America’s veterans. VIA works alongside post officers—never in their place—to help them write grants, generate revenue, and use tools and resources that make each position stronger. The aim is practical support so posts can serve veterans even more effectively.";
 
 export const promise =
-  "We work alongside existing organizations, respecting their independence while helping them access practical tools, expertise and partnerships. VIA is a support partner, not a competing membership organization.";
+  "We work alongside existing organizations, respecting their independence while helping them access practical tools, expertise and partnerships. VIA is a support partner, not a competing membership organization. It does not replace officers or take over a post.";
 
 export const values = [
   { name: "Service before self", text: "The organizations already in the community come first." },
@@ -125,13 +126,13 @@ export const founder = {
   summary:
     "Jake Whetstone is the founder of Veteran Impact Alliance, which is in formation. He is a former Army combat medic who served with 2-22 Infantry, 1st Brigade Combat Team, 10th Mountain Division. He is Assistant Quartermaster of Blue Angels VFW Post 706 in Pensacola, Florida, and legislative representative for VFW District 1 (Florida).",
   detail:
-    "He is building VIA for the posts and chapters that already serve veterans: training for their officers, help becoming grant-ready, and practical support for how those organizations run. VIA is not another membership group competing with them.",
+    "He is building VIA for the posts and chapters that already serve veterans: empowering officers in their roles, helping them write grants and generate revenue, and offering practical tools so the leadership team can work better together. VIA is not another membership group competing with them.",
 };
 
 export type Division = {
   slug: string;
   name: string;
-  pillar: "Train" | "Fund" | "Support";
+  pillar: "Empower" | "Fund" | "Support";
   summary: string;
   intent: string;
   sections: { heading: string; paragraphs: string[] }[];
@@ -141,27 +142,27 @@ export const divisions: Division[] = [
   {
     slug: "academy",
     name: "VIA Academy",
-    pillar: "Train",
-    summary: "Officer education, leadership development, and completion certificates.",
-    intent: "Develop capable leaders and stronger nonprofit governance.",
+    pillar: "Empower",
+    summary: "Tools and resources that strengthen officers in their roles and help them work better together.",
+    intent: "Empower officers, get the most out of each position, and give posts practical resources they can use as a team.",
     sections: [
       {
         heading: "What the Academy is for",
         paragraphs: [
-          "VIA Academy is the training division. It is being designed to equip volunteer leaders and officers with practical tools for accountable organizations.",
-          "Planned topics include role-based onboarding, board and committee responsibilities, meeting procedures, financial stewardship, ethics, and succession planning. Material would be adapted to each organization’s own rules.",
+          "VIA Academy is the division that strengthens volunteer leaders and officers in the roles they already hold. It is being designed to give them practical tools and resources, help them work better together, and get the most out of each position.",
+          "Planned topics include role-based onboarding, board and committee responsibilities, meeting procedures, financial stewardship, ethics, and succession planning. Material would be adapted to each organization’s own rules. VIA works alongside officers and does not replace them.",
         ],
       },
       {
         heading: "How it would be delivered",
         paragraphs: [
-          "Virtual workshops, on-site training, self-paced modules, department-level seminars, and practical templates. Recorded modules, checklists, and train-the-trainer sessions are part of the same model.",
+          "Resources officers can use at the post, together or at their own pace: working sessions, practical templates, checklists, and optional follow-up with the leadership team. Recorded modules and department-level sessions are part of the same model.",
         ],
       },
       {
         heading: "What a post would leave with",
         paragraphs: [
-          "An officer onboarding guide, an annual training calendar, a leadership development plan, and internal certificates of completion. Optional follow-up coaching for leadership teams is part of the design.",
+          "A guide for each officer role, a plan for strengthening the leadership team, practical templates, and internal certificates of completion. Optional follow-up with the officers is part of the design.",
           "Academy certificates would be issued by VIA. They are not an external accreditation, and VIA will not describe them as one.",
         ],
       },
@@ -171,20 +172,20 @@ export const divisions: Division[] = [
     slug: "funding",
     name: "VIA Funding",
     pillar: "Fund",
-    summary: "Grant readiness, fundraising strategy, and capital development.",
-    intent: "Help organizations develop sustainable funding and become grant-ready.",
+    summary: "Help finding grants, writing and submitting applications, and building revenue.",
+    intent: "Work alongside posts to pursue grants and develop revenue through events, rentals, sponsorships, and fundraising.",
     sections: [
       {
         heading: "What Funding would do",
         paragraphs: [
-          "VIA Funding is the grant-readiness and fundraising division. Planned work includes prospect research, readiness assessments, proposal drafting, budget development, fundraising strategy, sponsorship materials, and capital campaign planning.",
-          "That is help preparing a post to pursue funding. It is not a promise that an award will follow.",
+          "VIA Funding helps posts find grants, write and submit applications alongside the officers, and develop ways to generate revenue—including events, hall rentals, sponsorships, and fundraising.",
+          "The post stays in control of every submission and every dollar. This is help pursuing funding and new revenue. It is not a promise that a grant or a new revenue stream will follow.",
         ],
       },
       {
         heading: "Deliverables",
         paragraphs: [
-          "A funding calendar, a project budget, a case for support, an application package, and a reporting checklist. Related work includes a grant opportunity matrix, campaign plans, and sponsor prospect lists.",
+          "A list of grant opportunities that fit the post, a funding calendar, a project budget, a case for support, an application package, and a reporting checklist. Related work includes campaign plans, sponsor prospect lists, and practical revenue ideas such as events, hall rentals, and fundraising.",
         ],
       },
       {
@@ -284,7 +285,7 @@ export const divisions: Division[] = [
       {
         heading: "Flagship programs",
         paragraphs: [
-          "When grantmaking can begin, three programs are the design: Rebuild for facility accessibility, safety, and repairs tied to charitable use; Empower for leadership education, technology, and charitable program development; and Relief for emergency assistance and disaster recovery.",
+          "When grantmaking can begin, three programs are the design: Rebuild for facility accessibility, safety, and repairs tied to charitable use; Empower for resources that strengthen officers, technology, and charitable program development; and Relief for emergency assistance and disaster recovery.",
         ],
       },
       {
@@ -326,10 +327,10 @@ export const programs: Program[] = [
   {
     slug: "empower",
     name: "Empower",
-    summary: "Leadership education, technology, and charitable program development.",
+    summary: "Resources that strengthen officers, technology, and charitable program development.",
     paragraphs: [
-      "VIA Empower is the capacity program: leadership education, technology modernization, and help building charitable programs a post can actually run.",
-      "It sits beside VIA Academy and VIA Digital, but it is the charitable-funding side of that work, not a class list and not a website package. Scholarships for leadership education are part of the design.",
+      "VIA Empower is the capacity program: resources that strengthen officers in their roles, technology modernization, and help building charitable programs a post can run.",
+      "It sits beside VIA Academy and VIA Digital, but it is the charitable-funding side of that work, not a class list and not a website package. Support for officers to grow in their roles is part of the design.",
       "Nothing here is an offer of a scholarship or a technology grant. Empower is described so posts can see what VIA intends to fund when grantmaking becomes possible.",
     ],
   },

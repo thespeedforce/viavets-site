@@ -7,6 +7,7 @@ import {
   divisions,
   founder,
   logo,
+  motto,
   positioning,
   programs,
   promise,
@@ -15,17 +16,17 @@ import {
 
 <Base
   title="Veteran Impact Alliance"
-  description="Request a post consultation with Veteran Impact Alliance. VIA is in formation and works with posts and chapters on leadership, membership, finances, facilities, operations, programs, and community presence."
+  description="Veteran Impact Alliance helps posts write grants and generate revenue, and works alongside officers to strengthen every role. VIA is in formation. No funding is promised."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="slash" aria-hidden="true"></span>{positioning}</p>
-        <h1>Request a post consultation.</h1>
+        <h1>Help posts write grants and generate revenue.</h1>
         <p class="lede">
-          VIA sits down with the officers of a post or chapter and works through what is actually straining it. The consultation looks at leadership, membership, finances, facilities, operations, programs, and how the post shows up in its community. You leave with written findings and a practical roadmap.
+          VIA works alongside the officers of a post or chapter. A central aim is to help find grants, write and submit applications with the post, and build revenue through events, hall rentals, sponsorships, and fundraising. A consultation also looks at leadership, membership, finances, facilities, operations, programs, and community presence. You leave with written findings and a practical roadmap.
         </p>
-        <p>No fee is set on this site, and no funding is promised. Officers keep their authority.</p>
+        <p>No fee is set on this site, and no funding is promised. Officers keep their authority. VIA does not replace them.</p>
         <div class="actions">
           <a class="btn" href="/for-posts#request">Request a post consultation</a>
           <a class="btn btn-ghost" href="/for-posts">See how a consultation works</a>
@@ -39,16 +40,41 @@ import {
 
   <div class="motto-bar">
     <div class="wrap">
-      <p>Train <span class="sep" aria-hidden="true">/</span> Fund <span class="sep" aria-hidden="true">/</span> Support</p>
+      <p>{motto[0]} <span class="sep" aria-hidden="true">/</span> {motto[1]} <span class="sep" aria-hidden="true">/</span> {motto[2]}</p>
     </div>
   </div>
+
+
+  <section class="section" aria-labelledby="grants-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Grants and revenue</p>
+        <h2 id="grants-heading">Find grants. Write them together. Build new revenue.</h2>
+        <p>This is a core part of how VIA helps posts strengthen the way they work. The post approves every submission and keeps control of every dollar. Nothing here is a promise of funding or a new revenue stream.</p>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>Finding grants</h3>
+          <p>Help identifying grant opportunities that fit the post’s work and what it already does for veterans.</p>
+        </article>
+        <article class="panel">
+          <h3>Writing and submitting</h3>
+          <p>Drafting applications and submitting them alongside the officers. VIA works with the post; it does not take the process over.</p>
+        </article>
+        <article class="panel">
+          <h3>Generating revenue</h3>
+          <p>Practical ideas the post can use, such as events, hall rentals, sponsorships, and fundraising.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="consult-heading">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow"><span class="slash" aria-hidden="true"></span>The consultation</p>
-        <h2 id="consult-heading">A deep look at the post, not a sales call.</h2>
-        <p>The first work VIA offers a post is a consultation that goes past a single complaint. These are the areas it is built to cover.</p>
+        <h2 id="consult-heading">A clear picture of the post, built with its officers.</h2>
+        <p>The first work VIA offers is a consultation that looks at the whole post, not a single service. These are the areas it is built to cover.</p>
       </div>
       <div class="cover-grid">
         {
@@ -148,8 +174,8 @@ import {
     <div class="wrap stack">
       <Notice />
       <div>
-        <h2 id="next-heading">Ask for the consultation.</h2>
-        <p class="lede">An officer, or someone the post authorizes, can request it. VIA will follow up for an intake call. Nothing on that form is a grant application, a fee, or a promise of funding.</p>
+        <h2 id="next-heading">Start with a consultation.</h2>
+        <p class="lede">An officer, or someone the post authorizes, can request it. VIA will follow up for an intake call. That conversation is a way to begin work on grants, revenue, and strengthening officer roles. Nothing on that form is a grant application, a fee, or a promise of funding.</p>
         <div class="actions">
           <a class="btn" href="/for-posts#request">Request a post consultation</a>
           <a class="btn btn-ghost" href="/contact">Other questions</a>

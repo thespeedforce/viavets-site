@@ -7,12 +7,12 @@ import { audiences, consultationAreas, promise } from "../data/site";
 
 <Base
   title="Request a post consultation"
-  description="Request a VIA post consultation. The deep dive covers leadership, membership, finances, facilities, operations, programs, and community presence. No fee or funding is promised."
+  description="VIA helps posts find grants, write and submit applications, and generate revenue through events, rentals, sponsorships, and fundraising. Request a consultation. No funding is promised."
 >
   <PageHero
     eyebrow="For posts and chapters"
-    title="Request a post consultation."
-    lede="VIA’s consultation is a deep look at what is helping the post and what is in the way. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time."
+    title="Grant writing, revenue, and stronger officer teams."
+    lede="VIA works alongside your officers. Together you can find grants, write and submit applications, and develop revenue through events, hall rentals, sponsorships, and fundraising. A consultation gives the post a written picture and a practical path. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time."
     crumbs={[{ label: "Post consultation" }]}
   />
 
@@ -20,10 +20,10 @@ import { audiences, consultationAreas, promise } from "../data/site";
     <div class="wrap grid-2">
       <div>
         <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Who it is for</p>
-        <h2 id="who-heading">The post asks. VIA does not take it over.</h2>
+        <h2 id="who-heading">The officers stay in charge. VIA works alongside them.</h2>
         <p>{promise}</p>
         <p>
-          A consultation is for a VFW post, an American Legion post, an AMVETS chapter, or another veteran-serving organization whose officers want an outside look. The person who writes should be an officer or someone those officers have asked to make the request.
+          This work is for a VFW post, an American Legion post, an AMVETS chapter, or another veteran-serving organization whose officers want a partner in grant writing, revenue, and strengthening each role. The person who writes should be an officer or someone those officers have asked to make the request.
         </p>
         <p>Naming those organizations here is not a partnership and not an endorsement.</p>
       </div>
@@ -33,12 +33,37 @@ import { audiences, consultationAreas, promise } from "../data/site";
     </div>
   </section>
 
+
+  <section class="section" aria-labelledby="grants-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>A core focus</p>
+        <h2 id="grants-heading">Help writing grants and generating revenue.</h2>
+        <p>VIA will sit with the officers and do this work together. The post approves every application and keeps control of its funds. None of this is a promise that a grant will be awarded or that a new revenue idea will succeed.</p>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>Finding grants</h3>
+          <p>Identifying grant opportunities that fit the post’s programs, facilities, and charitable work.</p>
+        </article>
+        <article class="panel">
+          <h3>Writing and submitting</h3>
+          <p>Drafting the narrative, budget, and attachments, and submitting the application alongside the post.</p>
+        </article>
+        <article class="panel">
+          <h3>Revenue ideas</h3>
+          <p>Practical ways to generate revenue, such as events, hall rentals, sponsorships, and fundraising, chosen with the officers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="covers-heading" style="padding-top: 0;">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow"><span class="slash" aria-hidden="true"></span>What the deep dive covers</p>
         <h2 id="covers-heading">Seven parts of the life of a post.</h2>
-        <p>The point is to see how the pieces connect, not to sell a single service.</p>
+        <p>The point is to see how the pieces connect, including grants, revenue, and how officers work together, not to sell a single service.</p>
       </div>
       <div class="cover-grid">
         {
@@ -69,13 +94,13 @@ import { audiences, consultationAreas, promise } from "../data/site";
         <li>
           <div>
             <h3>Intake call</h3>
-            <p>VIA confirms who speaks for the post, what prompted the request, and which of the seven areas hurt most right now.</p>
+            <p>VIA confirms who speaks for the post, what the officers want to work on, and which of the seven areas to focus on first.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>In-depth assessment</h3>
-            <p>The consultation goes through leadership, membership, finances, facilities, operations, programs, and community presence. VIA asks for the records and the frank version, and it does not override the post’s bylaws.</p>
+            <p>The consultation goes through leadership, membership, finances, facilities, operations, programs, and community presence, including grants and revenue. VIA works from the post’s records and the officers’ account, and it does not override the post’s bylaws.</p>
           </div>
         </li>
         <li>
@@ -103,11 +128,11 @@ import { audiences, consultationAreas, promise } from "../data/site";
       <div class="grid-3">
         <article class="panel">
           <h3>Findings</h3>
-          <p>A written record of what is working and what is straining the post, across the areas the consultation covered.</p>
+          <p>A written record of what is already working and where the officers want to grow, across the areas the consultation covered.</p>
         </article>
         <article class="panel">
           <h3>A roadmap</h3>
-          <p>A practical order of next steps the officers can accept, change, or set aside. VIA does not replace them.</p>
+          <p>A practical order of next steps the officers can accept, change, or set aside—including grant and revenue work if that is what they choose. VIA does not replace them.</p>
         </article>
         <article class="panel">
           <h3>A path for follow-up</h3>
@@ -169,9 +194,9 @@ import { audiences, consultationAreas, promise } from "../data/site";
           },
           {
             name: "challenges",
-            label: "Biggest challenges right now",
+            label: "What does the post want to work on?",
             type: "checkboxes",
-            hint: "Select every area that is straining the post.",
+            hint: "Select every area the post wants to work on.",
             options: [
               "Leadership",
               "Membership",
@@ -224,11 +249,11 @@ import { audiences, consultationAreas, promise } from "../data/site";
       </details>
       <details class="faq">
         <summary>Will VIA run the post?</summary>
-        <p>No. VIA does not replace elected officers or override local bylaws. The findings and the roadmap are for the officers to use.</p>
+        <p>No. VIA works alongside elected officers. It does not replace them or override local bylaws. The aim is to empower officers, give them tools to work better together, and get the most out of each position. The findings and the roadmap are for the officers to use.</p>
       </details>
       <details class="faq">
-        <summary>We only have one problem. Why look at all seven areas?</summary>
-        <p>A roof, a membership slump, or an empty officer chair often has a cause next to it. The deep dive is how the roadmap stays honest. Follow-up support can then focus on the work the officers choose.</p>
+        <summary>We already know what we want to work on. Why look at all seven areas?</summary>
+        <p>Grants, revenue, membership, and the building often connect. The deep dive is how the roadmap stays complete and useful. Follow-up support can then focus on the work the officers choose.</p>
       </details>
       <details class="faq">
         <summary>Is VIA open for this now?</summary>

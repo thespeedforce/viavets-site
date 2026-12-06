@@ -1,16 +1,16 @@
 ---
-import { logo, nav } from "../data/site";
+import { logo, motto, nav } from "../data/site";
 ---
 
 <footer class="site-footer">
   <div class="footer-motto">
     <div class="wrap">
       <p>
-        Train <span class="sep" aria-hidden="true">/</span>
+        {motto[0]} <span class="sep" aria-hidden="true">/</span>
         <span class="visually-sr">, </span>
-        Fund <span class="sep" aria-hidden="true">/</span>
+        {motto[1]} <span class="sep" aria-hidden="true">/</span>
         <span class="visually-sr">, </span>
-        Support
+        {motto[2]}
       </p>
     </div>
   </div>
