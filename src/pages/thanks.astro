@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<Base
+  title="Message received"
+  description="VIA received your form submission. The organization is in formation and is not accepting donations."
+  noindex={true}
+>
+  <PageHero
+    eyebrow="Thank you"
+    title="Your note is in."
+    lede="If you asked about a post, someone will follow up when VIA can. If you joined the list, that email will be used only to write when the organization’s status changes."
+    crumbs={[{ label: "Thank you" }]}
+  />
+  <article class="prose">
+    <div class="wrap-narrow">
+      <p>This was not a donation. VIA is in formation, is not a 501(c)(3), and cannot accept gifts.</p>
+      <p>
+        If this was a consultation request, the next step is the <a href="/posts/financial-snapshot">Post Financial Snapshot</a>. You can save it on this device and come back.
+      </p>
+      <p><a href="/">Return home</a></p>
+    </div>
+  </article>
+</Base>
