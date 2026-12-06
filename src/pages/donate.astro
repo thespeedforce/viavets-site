@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Form from "../components/Form.astro";
+import {
+  donationUrl,
+  donationsEnabled,
+  solicitationDisclosure,
+  solicitationRegistration,
+} from "../data/site";
+---
+
+<Base
+  title="Donate"
+  description="Donations, when VIA can accept them, fund work that gives veteran posts a path back to serving veterans. Donations are not open yet."
+>
+  <PageHero
+    eyebrow="Donate"
+    title={donationsEnabled ? "Fund the work that puts posts back to the mission." : "Donations open soon."}
+    lede="Gifts to VIA are meant to pay for the work of giving posts new life: a consultation that tells the truth, training for officers, and practical help so the post can focus again on serving veterans."
+    crumbs={[{ label: "Donate" }]}
+  />
+
+  <section class="section" aria-labelledby="why-heading">
+    <div class="wrap-narrow">
+      <h2 id="why-heading">What a gift is for</h2>
+      <p>
+        Many posts are still the place veterans go, and many of them are tired: thin officer benches, membership that has drifted, books that are hard to explain, a building that is no longer safe to use for the charitable work, and programs that stalled. VIA exists to serve those posts, not to compete with them for members.
+      </p>
+      <p>
+        When VIA can accept gifts, they fund that support. Charitable grants to posts, through Rebuild, Empower, and Relief, are a later step and are not open.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="impact-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Where the work lands</p>
+        <h2 id="impact-heading">The posts the gift is meant to reach.</h2>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>A post that can see itself clearly</h3>
+          <p>Consultations that look at leadership, membership, finances, facilities, operations, programs, and community presence, and leave the officers with written findings.</p>
+        </article>
+        <article class="panel">
+          <h3>Officers who can carry the next term</h3>
+          <p>Training and succession work through VIA Academy, so the mission does not rest on one person.</p>
+        </article>
+        <article class="panel">
+          <h3>A post pointed back at veterans</h3>
+          <p>Operational help, and later restricted charitable projects, so the building, the books, and the programs serve veterans again.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="use-heading" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <h2 id="use-heading">How funds would be used</h2>
+      <p>No budget has been adopted. These are the uses a gift is intended for, not a spending report and not a set of dollar figures.</p>
+      <ul class="plain-list">
+        <li>Post consultations and the written roadmap that follows.</li>
+        <li>Officer training, leadership development, and succession planning.</li>
+        <li>Operational help a post asks for after the consultation: procedures, volunteer roles, and basic financial order.</li>
+        <li>The cost of running VIA so that work can continue.</li>
+        <li>Later, restricted charitable projects under Rebuild, Empower, and Relief, only when VIA can make those grants lawfully.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="give" aria-labelledby="give-heading" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      {
+        donationsEnabled ? (
+          <>
+            <h2 id="give-heading">Make a gift</h2>
+            {solicitationDisclosure ? (
+              <aside class="notice">
+                <p>{solicitationDisclosure}</p>
+                {solicitationRegistration && <p>Florida registration: {solicitationRegistration}</p>}
+              </aside>
+            ) : (
+              <aside class="todo-slot">
+                <p class="eyebrow"><span class="slash" aria-hidden="true"></span>TODO</p>
+                <p>
+                  <strong>Fla. Stat. 496.411 disclosure is not written yet.</strong> Paste the required charitable-solicitation statement into <code>solicitationDisclosure</code> in <code>src/data/site.ts</code>, and put the FDACS registration number in <code>solicitationRegistration</code>. Do not invent either.
+                </p>
+              </aside>
+            )}
+            {donationUrl ? (
+              <p>
+                <a class="btn" href={donationUrl}>Give</a>
+              </p>
+            ) : (
+              <aside class="todo-slot">
+                <p class="eyebrow"><span class="slash" aria-hidden="true"></span>TODO</p>
+                <p>
+                  <strong>No payment link is configured.</strong> Set <code>donationUrl</code> in <code>src/data/site.ts</code> to a Stripe Payment Link, a Givebutter campaign, a Zeffy form, or a PayPal donation link. Until that URL is real, this page must not show a payment button.
+                </p>
+              </aside>
+            )}
+          </>
+        ) : (
+          <>
+            <h2 id="give-heading">Donations open soon. Join the list.</h2>
+            <p>
+              VIA is not yet incorporated and is not registered with the Florida Department of Agriculture and Consumer Services to solicit charitable contributions. There is no payment button on this page. Leave an email if you want a note when that changes.
+            </p>
+            <p>If you lead a post, the useful step today is a <a href="/for-posts#request">consultation request</a>, not a gift.</p>
+            <Form
+              name="launch-list"
+              subject="VIA launch list"
+              submitLabel="Join the list"
+              fields={[
+                { name: "name", label: "Your name", type: "text", required: true, autocomplete: "name" },
+                { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
+                {
+                  name: "interest",
+                  label: "Why do you want to hear from VIA?",
+                  type: "select",
+                  required: true,
+                  options: ["Launch updates", "I want to know when giving opens", "I lead a veteran-serving organization", "Something else"],
+                },
+                { name: "note", label: "Anything else? Optional.", type: "textarea" },
+              ]}
+            />
+          </>
+        )
+      }
+    </div>
+  </section>
+</Base>

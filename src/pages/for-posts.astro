@@ -1,0 +1,243 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Form from "../components/Form.astro";
+import { audiences, consultationAreas, promise } from "../data/site";
+---
+
+<Base
+  title="Request a post consultation"
+  description="Request a VIA post consultation. The deep dive covers leadership, membership, finances, facilities, operations, programs, and community presence. No fee or funding is promised."
+>
+  <PageHero
+    eyebrow="For posts and chapters"
+    title="Request a post consultation."
+    lede="VIA’s consultation is a deep look at what is helping the post and what is in the way. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time."
+    crumbs={[{ label: "Post consultation" }]}
+  />
+
+  <section class="section" aria-labelledby="who-heading">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Who it is for</p>
+        <h2 id="who-heading">The post asks. VIA does not take it over.</h2>
+        <p>{promise}</p>
+        <p>
+          A consultation is for a VFW post, an American Legion post, an AMVETS chapter, or another veteran-serving organization whose officers want an outside look. The person who writes should be an officer or someone those officers have asked to make the request.
+        </p>
+        <p>Naming those organizations here is not a partnership and not an endorsement.</p>
+      </div>
+      <ul class="audience-list">
+        {audiences.map((audience) => <li>{audience}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="covers-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>What the deep dive covers</p>
+        <h2 id="covers-heading">Seven parts of the life of a post.</h2>
+        <p>The point is to see how the pieces connect, not to sell a single service.</p>
+      </div>
+      <div class="cover-grid">
+        {
+          consultationAreas.map((area) => (
+            <article class="card">
+              <h3>{area.name}</h3>
+              <p>{area.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-heading" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <p class="eyebrow"><span class="slash" aria-hidden="true"></span>The process</p>
+      <h2 id="steps-heading">From the request to a written roadmap.</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Request</h3>
+            <p>
+            An officer sends the form below and, when ready, the <a href="/posts/financial-snapshot">Post Financial Snapshot</a>. Neither is an application for money.
+          </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Intake call</h3>
+            <p>VIA confirms who speaks for the post, what prompted the request, and which of the seven areas hurt most right now.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>In-depth assessment</h3>
+            <p>The consultation goes through leadership, membership, finances, facilities, operations, programs, and community presence. VIA asks for the records and the frank version, and it does not override the post’s bylaws.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Written findings and roadmap</h3>
+            <p>The post receives a written account of what was found and a practical order of work. The officers decide what to do with it.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Follow-up support</h3>
+            <p>If the post wants help carrying out the roadmap, that is a separate, written scope. It might draw on Academy, Funding, Solutions, Connect, or Digital. It is not automatic, and it is not a grant.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gets-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>What you leave with</p>
+        <h2 id="gets-heading">A clearer picture, in writing.</h2>
+      </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>Findings</h3>
+          <p>A written record of what is working and what is straining the post, across the areas the consultation covered.</p>
+        </article>
+        <article class="panel">
+          <h3>A roadmap</h3>
+          <p>A practical order of next steps the officers can accept, change, or set aside. VIA does not replace them.</p>
+        </article>
+        <article class="panel">
+          <h3>A path for follow-up</h3>
+          <p>If more help is useful, the post and VIA can agree on a later scope. No fee and no funding are attached to this request.</p>
+        </article>
+      </div>
+      <aside class="notice" style="margin-top: 1.25rem;">
+        <p>
+          <strong>Nothing here is a promise of money or a price.</strong> VIA is in formation. This consultation request does not create a grant, a contract, or a fee. Local officers keep their authority, and VIA does not override post bylaws.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="request" aria-labelledby="form-heading" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <h2 id="form-heading">Request the consultation</h2>
+      <p>Use the details you know. A rough membership range is enough. Do not send Social Security numbers, medical information, or bank details.</p>
+      <p>
+        If you can, also complete the <a href="/posts/financial-snapshot">Post Financial Snapshot</a>. It gives VIA the financial picture and can be saved on your device and finished later. It does not replace this request.
+      </p>
+      <Form
+        name="post-consultation"
+        subject="VIA post consultation request"
+        submitLabel="Request a consultation"
+        fields={[
+          { name: "name", label: "Your name", type: "text", required: true, autocomplete: "name" },
+          { name: "role", label: "Your role at the post", type: "text", required: true, autocomplete: "organization-title" },
+          { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
+          { name: "organization", label: "Post or organization name", type: "text", required: true, autocomplete: "organization" },
+          {
+            name: "post-number",
+            label: "Post or chapter number",
+            type: "text",
+            hint: "If your organization uses one. Independent nonprofits can leave this blank.",
+          },
+          {
+            name: "organization-type",
+            label: "Type of organization",
+            type: "select",
+            required: true,
+            options: [
+              "VFW post",
+              "American Legion post",
+              "AMVETS post or chapter",
+              "Another veteran nonprofit",
+              "State or national organization",
+              "Other",
+            ],
+          },
+          { name: "city", label: "City", type: "text", required: true, autocomplete: "address-level2" },
+          { name: "state", label: "State", type: "text", required: true, autocomplete: "address-level1" },
+          {
+            name: "membership-size",
+            label: "About how many members?",
+            type: "select",
+            required: true,
+            options: ["Under 50", "50 to 150", "151 to 300", "More than 300", "Not sure"],
+          },
+          {
+            name: "challenges",
+            label: "Biggest challenges right now",
+            type: "checkboxes",
+            hint: "Select every area that is straining the post.",
+            options: [
+              "Leadership",
+              "Membership",
+              "Finances",
+              "Facilities",
+              "Operations",
+              "Programs",
+              "Community presence",
+            ],
+          },
+          {
+            name: "urgency",
+            label: "How soon does the post need the conversation?",
+            type: "select",
+            required: true,
+            options: [
+              "We can plan this over the next few months",
+              "We would like a conversation soon",
+              "Something is urgent",
+            ],
+          },
+          {
+            name: "contact-time",
+            label: "Best time for an intake call",
+            type: "select",
+            required: true,
+            options: ["Weekday morning", "Weekday afternoon", "Weekday evening", "Weekend", "Anytime"],
+          },
+          {
+            name: "message",
+            label: "What should VIA understand before the call?",
+            type: "textarea",
+            hint: "Optional. A few sentences are enough.",
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <h2 id="faq-heading">Questions officers ask</h2>
+      <details class="faq">
+        <summary>Is this a grant application?</summary>
+        <p>No. Rebuild, Empower, and Relief are not open. Sending this form does not put the post in line for money, and it does not create a preference if grants become possible later.</p>
+      </details>
+      <details class="faq">
+        <summary>What does the consultation cost?</summary>
+        <p>No fee is published, because none has been approved. If any later work has a cost, it will be a written scope the post’s officers can accept or decline. VIA does not take a percentage of grants.</p>
+      </details>
+      <details class="faq">
+        <summary>Will VIA run the post?</summary>
+        <p>No. VIA does not replace elected officers or override local bylaws. The findings and the roadmap are for the officers to use.</p>
+      </details>
+      <details class="faq">
+        <summary>We only have one problem. Why look at all seven areas?</summary>
+        <p>A roof, a membership slump, or an empty officer chair often has a cause next to it. The deep dive is how the roadmap stays honest. Follow-up support can then focus on the work the officers choose.</p>
+      </details>
+      <details class="faq">
+        <summary>Is VIA open for this now?</summary>
+        <p>VIA is in formation and is launching soon. The form is how a post asks to be in the conversation. It is not a contract, and a reply depends on VIA’s capacity.</p>
+      </details>
+      <details class="faq">
+        <summary>Who should send the request?</summary>
+        <p>An officer, or a person the officers have authorized. If you are not speaking for a post, use the <a href="/contact">contact form</a> instead.</p>
+      </details>
+    </div>
+  </section>
+</Base>

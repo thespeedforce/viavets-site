@@ -1,0 +1,160 @@
+---
+import Base from "../layouts/Base.astro";
+import Notice from "../components/Notice.astro";
+import {
+  audiences,
+  consultationAreas,
+  divisions,
+  founder,
+  logo,
+  positioning,
+  programs,
+  promise,
+} from "../data/site";
+---
+
+<Base
+  title="Veteran Impact Alliance"
+  description="Request a post consultation with Veteran Impact Alliance. VIA is in formation and works with posts and chapters on leadership, membership, finances, facilities, operations, programs, and community presence."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>{positioning}</p>
+        <h1>Request a post consultation.</h1>
+        <p class="lede">
+          VIA sits down with the officers of a post or chapter and works through what is actually straining it. The consultation looks at leadership, membership, finances, facilities, operations, programs, and how the post shows up in its community. You leave with written findings and a practical roadmap.
+        </p>
+        <p>No fee is set on this site, and no funding is promised. Officers keep their authority.</p>
+        <div class="actions">
+          <a class="btn" href="/for-posts#request">Request a post consultation</a>
+          <a class="btn btn-ghost" href="/for-posts">See how a consultation works</a>
+        </div>
+      </div>
+      <figure class="hero-mark">
+        <img src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} />
+      </figure>
+    </div>
+  </section>
+
+  <div class="motto-bar">
+    <div class="wrap">
+      <p>Train <span class="sep" aria-hidden="true">/</span> Fund <span class="sep" aria-hidden="true">/</span> Support</p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="consult-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>The consultation</p>
+        <h2 id="consult-heading">A deep look at the post, not a sales call.</h2>
+        <p>The first work VIA offers a post is a consultation that goes past a single complaint. These are the areas it is built to cover.</p>
+      </div>
+      <div class="cover-grid">
+        {
+          consultationAreas.map((area) => (
+            <article class="card">
+              <h3>{area.name}</h3>
+              <p>{area.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="actions">
+        <a class="btn" href="/for-posts#request">Request a post consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-navy" aria-labelledby="divisions-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Divisions</p>
+        <h2 id="divisions-heading">Six divisions. One mission.</h2>
+        <p>All six are programs of one organization being formed, not separate companies. They will be phased in as staffing and funding allow.</p>
+      </div>
+      <div class="card-grid six">
+        {
+          divisions.map((division) => (
+            <article class="card">
+              <span class="kicker">{division.pillar}</span>
+              <h3>{division.name}</h3>
+              <p>{division.summary}</p>
+              <a class="more" href={`/divisions/${division.slug}`}>
+                About {division.name}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="programs-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Programs</p>
+        <h2 id="programs-heading">Rebuild, Empower, and Relief.</h2>
+        <p>These are the flagship charitable programs VIA intends to fund. They are not open, and VIA is not taking gifts for them.</p>
+      </div>
+      <div class="grid-3">
+        {
+          programs.map((program) => (
+            <article class="panel">
+              <h3>{program.name}</h3>
+              <p>{program.summary}</p>
+              <a class="more" href={`/programs/${program.slug}`}>
+                Read about {program.name}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-heading" style="padding-top: 0;">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Who it is for</p>
+        <h2 id="who-heading">Posts and chapters, not a new roster of members.</h2>
+        <p>{promise}</p>
+        <p>These are the organizations VIA intends to serve. Naming them is not a partnership, an endorsement, or a claim that any of them has signed on.</p>
+      </div>
+      <ul class="audience-list">
+        {audiences.map((audience) => <li>{audience}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="founder-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <h2 id="founder-heading" class="section-head">The founder</h2>
+      <div class="founder">
+        <div class="founder-id">
+          <span class="kicker">{founder.role}</span>
+          <p>{founder.name}</p>
+        </div>
+        <div class="founder-copy">
+          <p>{founder.summary}</p>
+          <p>{founder.detail}</p>
+          <p><a class="link-more" href="/about">Mission, values, and formation</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="next-heading" style="padding-top: 0;">
+    <div class="wrap stack">
+      <Notice />
+      <div>
+        <h2 id="next-heading">Ask for the consultation.</h2>
+        <p class="lede">An officer, or someone the post authorizes, can request it. VIA will follow up for an intake call. Nothing on that form is a grant application, a fee, or a promise of funding.</p>
+        <div class="actions">
+          <a class="btn" href="/for-posts#request">Request a post consultation</a>
+          <a class="btn btn-ghost" href="/contact">Other questions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
