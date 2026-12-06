@@ -1,0 +1,612 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {
+  financialSnapshotUploads,
+  formEndpoint,
+  formMode,
+  netlifyForms,
+  siteUrl,
+} from "../../data/site";
+
+const action = netlifyForms ? "/thanks" : formEndpoint;
+const income = [
+  ["dues", "Dues retained by the post"],
+  ["canteen", "Canteen / bar"],
+  ["food", "Food"],
+  ["hall", "Hall rentals"],
+  ["gaming", "Bingo, gaming, pull-tabs"],
+  ["fundraisers", "Fundraisers"],
+  ["donations", "Donations"],
+  ["grants", "Grants"],
+  ["investments", "Investment income"],
+  ["other", "Other income"],
+];
+const expenses = [
+  ["payroll", "Payroll"],
+  ["payroll_tax", "Payroll taxes"],
+  ["cogs", "Cost of goods"],
+  ["utilities", "Utilities"],
+  ["insurance", "Insurance"],
+  ["occupancy", "Mortgage or rent"],
+  ["repairs", "Repairs"],
+  ["property_tax", "Property tax"],
+  ["licenses", "Licenses"],
+  ["gaming_payouts", "Gaming payouts"],
+  ["pos", "POS and software"],
+  ["professional", "Professional fees"],
+  ["programs", "Programs and veteran relief"],
+  ["other", "Other expenses"],
+];
+const policies = ["Property", "General liability", "Liquor liability", "Directors and officers", "Workers' compensation", "Crime / bond", "Auto", "Umbrella", "Other"];
+const help = ["Bookkeeping", "Grants", "Membership", "Facility", "Compliance", "POS / technology", "Insurance review", "Other"];
+const docs = [
+  ["990", "Last two Form 990s"],
+  ["financials", "Profit and loss and balance sheet"],
+  ["banks", "Three months of bank statements"],
+  ["insurance", "Insurance declaration pages"],
+  ["audit", "Latest trustee audit"],
+  ["loans", "Loan statements"],
+  ["pos", "Recent POS reports"],
+  ["budget", "Current budget"],
+];
+---
+
+<Base
+  title="Post Financial Snapshot"
+  description="A confidential financial intake for posts requesting a VIA consultation. Balances only. No Social Security numbers, full account numbers, or passwords."
+>
+  <PageHero
+    eyebrow="For posts"
+    title="Post Financial Snapshot"
+    lede="Send this with a consultation request. It gives VIA a clear financial picture so time is spent where the post actually needs it. You can leave and come back on this device."
+    crumbs={[{ href: "/for-posts", label: "Post consultation" }, { label: "Financial snapshot" }]}
+  />
+
+  <div class="snap-progress">
+    <div class="wrap">
+      <p id="snap-status">Step <span id="snap-step-num">1</span> of 11 · <span id="snap-step-label">Post</span></p>
+      <div id="snap-bar" class="snap-bar" role="progressbar" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1" aria-labelledby="snap-status">
+        <span id="snap-fill" style="width: 9%"></span>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.documentElement.dataset.snap = "1";
+  </script>
+  <section class="section">
+    <div class="wrap-narrow">
+      <p class="fine" id="snap-saved">Nothing is saved until you type.</p>
+      <p>
+        Do not enter Social Security numbers, full bank account numbers, or passwords. Balances and totals are enough. VIA uses this only to assess the post and decide how to help. It is not a grant application, and it is not a promise of funding.
+      </p>
+      <form
+        id="snapshot-form"
+        class="form"
+        name="post-financial-snapshot"
+        method="POST"
+        action={action}
+        enctype={financialSnapshotUploads ? "multipart/form-data" : undefined}
+        data-netlify={netlifyForms ? "true" : undefined}
+        data-netlify-honeypot={netlifyForms ? "bot-field" : undefined}
+        autocomplete="off"
+      >
+        {netlifyForms && <input type="hidden" name="form-name" value="post-financial-snapshot" />}
+        {!netlifyForms && (
+          <>
+            <input type="hidden" name="_subject" value="VIA post financial snapshot" />
+            <input type="hidden" name="_next" value={`${siteUrl}/thanks`} />
+          </>
+        )}
+        <p class="hp">
+          <label>
+            Leave this field empty
+            <input name={netlifyForms ? "bot-field" : "_gotcha"} tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+
+        <div data-step="Post">
+          <h2 tabindex="-1">Post identification</h2>
+          <label for="org-type">Organization type <span class="req">*</span></label>
+          <select id="org-type" name="org_type" required>
+            <option value="">Select one</option>
+            <option>VFW</option>
+            <option>American Legion</option>
+            <option>AMVETS</option>
+            <option>Other</option>
+          </select>
+          <div class="pair">
+            <div>
+              <label for="post-number">Post or chapter number</label>
+              <input id="post-number" name="post_number" type="text" />
+            </div>
+            <div>
+              <label for="post-name">Post name <span class="req">*</span></label>
+              <input id="post-name" name="post_name" type="text" required />
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="department">Department / state</label>
+              <input id="department" name="department" type="text" />
+            </div>
+            <div>
+              <label for="district">District</label>
+              <input id="district" name="district" type="text" />
+            </div>
+          </div>
+          <label for="street">Street address</label>
+          <input id="street" name="street" type="text" autocomplete="street-address" />
+          <div class="pair">
+            <div>
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" />
+            </div>
+            <div>
+              <label for="state">State <span class="req">*</span></label>
+              <input id="state" name="state" type="text" required autocomplete="address-level1" />
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="zip">ZIP code</label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" />
+            </div>
+            <div>
+              <label for="chartered">Year chartered</label>
+              <input id="chartered" name="year_chartered" type="number" inputmode="numeric" min="1800" max="2100" />
+            </div>
+          </div>
+          <label for="ein">EIN</label>
+          <p class="fine">Employer Identification Number only. Never a Social Security number.</p>
+          <input id="ein" name="ein" type="text" autocomplete="off" />
+          <label for="irs-status">IRS exempt status</label>
+          <select id="irs-status" name="irs_status">
+            <option value="">Select one</option>
+            <option>501(c)(19)</option>
+            <option>501(c)(4)</option>
+            <option>501(c)(3)</option>
+            <option>Unsure</option>
+          </select>
+          <div class="pair">
+            <div>
+              <label for="form-990">Last Form 990 type</label>
+              <select id="form-990" name="form_990_type">
+                <option value="">Select one</option>
+                <option>990</option>
+                <option>990-EZ</option>
+                <option>990-N</option>
+                <option>None</option>
+                <option>Unsure</option>
+              </select>
+            </div>
+            <div>
+              <label for="form-990-year">Year of that return</label>
+              <input id="form-990-year" name="form_990_year" type="number" inputmode="numeric" min="1990" max="2100" />
+            </div>
+          </div>
+          <label for="annual-report">State annual report current?</label>
+          <select id="annual-report" name="annual_report_current">
+            <option value="">Select one</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Unsure</option>
+          </select>
+          <h3>Primary contact</h3>
+          <div class="pair">
+            <div>
+              <label for="contact-name">Name <span class="req">*</span></label>
+              <input id="contact-name" name="contact_name" type="text" required autocomplete="name" />
+            </div>
+            <div>
+              <label for="contact-email">Email <span class="req">*</span></label>
+              <input id="contact-email" name="contact_email" type="email" required autocomplete="email" />
+            </div>
+          </div>
+          <label for="contact-phone">Phone</label>
+          <input id="contact-phone" name="contact_phone" type="tel" autocomplete="tel" />
+          <h3>Officers</h3>
+          <p class="fine">Name and one way to reach them. Phone or email is enough.</p>
+          {["Commander", "Quartermaster", "Adjutant"].map((role) => (
+            <div class="pair">
+              <div>
+                <label for={`${role}-name`}>{role} name</label>
+                <input id={`${role}-name`} name={`${role.toLowerCase()}_name`} type="text" />
+              </div>
+              <div>
+                <label for={`${role}-reach`}>{role} phone or email</label>
+                <input id={`${role}-reach`} name={`${role.toLowerCase()}_contact`} type="text" />
+              </div>
+            </div>
+          ))}
+          <h3>Membership</h3>
+          <label for="members-now">Current member count</label>
+          <input id="members-now" name="members_current" type="number" inputmode="numeric" min="0" />
+          <div class="pair">
+            <div>
+              <label for="members-1">Count one year ago</label>
+              <input id="members-1" name="members_prior_year" type="number" inputmode="numeric" min="0" />
+            </div>
+            <div>
+              <label for="members-2">Count two years ago</label>
+              <input id="members-2" name="members_two_years" type="number" inputmode="numeric" min="0" />
+            </div>
+          </div>
+        </div>
+
+        <div data-step="Facility" hidden>
+          <h2 tabindex="-1">Facility</h2>
+          <label for="facility-tenure">Owned, leased, or none</label>
+          <select id="facility-tenure" name="facility_tenure">
+            <option value="">Select one</option>
+            <option>Owned</option>
+            <option>Leased</option>
+            <option>None</option>
+          </select>
+          <div class="pair">
+            <div>
+              <label for="facility-age">Approximate age in years</label>
+              <input id="facility-age" name="facility_age" type="number" inputmode="numeric" min="0" />
+            </div>
+            <div>
+              <label for="facility-size">Size in square feet</label>
+              <input id="facility-size" name="facility_size" type="number" inputmode="numeric" min="0" />
+            </div>
+          </div>
+          <label for="facility-condition">Condition</label>
+          <select id="facility-condition" name="facility_condition">
+            <option value="">Select one</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Poor</option>
+            <option>Unsure</option>
+          </select>
+          <label for="repairs">Major repairs and estimated costs</label>
+          <textarea id="repairs" name="major_repairs" rows="4"></textarea>
+          {[["canteen", "Canteen or bar"], ["hall", "Hall rental"], ["kitchen", "Kitchen"], ["liquor", "Liquor license"], ["gaming", "Gaming or bingo license"]].map(([key, label]) => (
+            <div>
+              <label for={`has-${key}`}>{label}</label>
+              <select id={`has-${key}`} name={`has_${key}`}>
+                <option value="">Select one</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Unsure</option>
+              </select>
+            </div>
+          ))}
+        </div>
+
+        <div data-step="Income" hidden>
+          <h2 tabindex="-1">Income</h2>
+          <label for="fy-end">Fiscal year end</label>
+          <input id="fy-end" name="fiscal_year_end" type="text" placeholder="Month and day, such as June 30" />
+          <p class="fine">Dollars for the last full fiscal year and for this year to date. Leave a line blank if you do not know it.</p>
+          <div class="money-row money-head"><span></span><strong>Last full year</strong><strong>Year to date</strong></div>
+          {income.map(([key, label]) => (
+            <div class="money-row">
+              <p class="money-label" id={`inc-label-${key}`}>{label}</p>
+              <label class="period">
+                <span>Last full year</span>
+                <input id={`inc-ly-${key}`} name={`inc_ly_${key}`} type="number" inputmode="decimal" min="0" step="0.01" aria-label={`${label}, last full year`} />
+              </label>
+              <label class="period">
+                <span>Year to date</span>
+                <input id={`inc-ytd-${key}`} name={`inc_ytd_${key}`} type="number" inputmode="decimal" min="0" step="0.01" aria-label={`${label}, year to date`} />
+              </label>
+            </div>
+          ))}
+          <div class="money-row">
+            <strong>Income total</strong>
+            <strong id="inc-ly-total">$0.00</strong>
+            <strong id="inc-ytd-total">$0.00</strong>
+          </div>
+        </div>
+
+        <div data-step="Expenses" hidden>
+          <h2 tabindex="-1">Expenses and net</h2>
+          <p class="fine">Same two periods as income. Net is income minus expenses and updates as you type.</p>
+          <div class="money-row money-head"><span></span><strong>Last full year</strong><strong>Year to date</strong></div>
+          {expenses.map(([key, label]) => (
+            <div class="money-row">
+              <p class="money-label" id={`exp-label-${key}`}>{label}</p>
+              <label class="period">
+                <span>Last full year</span>
+                <input id={`exp-ly-${key}`} name={`exp_ly_${key}`} type="number" inputmode="decimal" min="0" step="0.01" aria-label={`${label}, last full year`} />
+              </label>
+              <label class="period">
+                <span>Year to date</span>
+                <input id={`exp-ytd-${key}`} name={`exp_ytd_${key}`} type="number" inputmode="decimal" min="0" step="0.01" aria-label={`${label}, year to date`} />
+              </label>
+            </div>
+          ))}
+          <div class="money-row">
+            <strong>Expense total</strong>
+            <strong id="exp-ly-total">$0.00</strong>
+            <strong id="exp-ytd-total">$0.00</strong>
+          </div>
+          <div class="money-row">
+            <strong>Net income</strong>
+            <strong id="net-ly">$0.00</strong>
+            <strong id="net-ytd">$0.00</strong>
+          </div>
+        </div>
+
+        <div data-step="Assets" hidden>
+          <h2 tabindex="-1">Assets</h2>
+          <p class="fine">Balances and estimated values only. Do not enter account numbers.</p>
+          {[
+            ["checking", "Checking balance"],
+            ["savings", "Savings balance"],
+            ["relief", "Relief-fund balance"],
+            ["investments", "Investments and CDs"],
+            ["real_estate", "Real estate value"],
+            ["equipment", "Equipment and vehicles"],
+            ["inventory", "Inventory"],
+            ["receivables", "Receivables"],
+          ].map(([key, label]) => (
+            <div>
+              <label for={`asset-${key}`}>{label}</label>
+              <input id={`asset-${key}`} name={`asset_${key}`} type="number" inputmode="decimal" min="0" step="0.01" />
+            </div>
+          ))}
+        </div>
+
+        <div data-step="Liabilities" hidden>
+          <h2 tabindex="-1">Liabilities</h2>
+          <h3>Mortgage</h3>
+          <div class="pair">
+            <div>
+              <label for="lender">Lender</label>
+              <input id="lender" name="mortgage_lender" type="text" />
+            </div>
+            <div>
+              <label for="mortgage-balance">Balance</label>
+              <input id="mortgage-balance" name="mortgage_balance" type="number" inputmode="decimal" min="0" step="0.01" />
+            </div>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="mortgage-rate">Interest rate</label>
+              <input id="mortgage-rate" name="mortgage_rate" type="text" />
+            </div>
+            <div>
+              <label for="mortgage-payment">Payment</label>
+              <input id="mortgage-payment" name="mortgage_payment" type="number" inputmode="decimal" min="0" step="0.01" />
+            </div>
+          </div>
+          <label for="mortgage-maturity">Maturity</label>
+          <input id="mortgage-maturity" name="mortgage_maturity" type="text" />
+          <label for="other-debt">Other loans or lines of credit</label>
+          <textarea id="other-debt" name="other_debt" rows="3"></textarea>
+          <label for="past-due">Past-due bills</label>
+          <textarea id="past-due" name="past_due_bills" rows="3"></textarea>
+          <label for="tax-notices">Back taxes or IRS / state notices</label>
+          <textarea id="tax-notices" name="tax_notices" rows="3"></textarea>
+          <label for="unpaid-payroll">Unpaid payroll taxes</label>
+          <input id="unpaid-payroll" name="unpaid_payroll_taxes" type="text" />
+          <label for="payables">Vendor payables</label>
+          <input id="payables" name="vendor_payables" type="text" />
+          <label for="liens">Liens or lawsuits</label>
+          <textarea id="liens" name="liens_lawsuits" rows="3"></textarea>
+        </div>
+
+        <div data-step="Systems" hidden>
+          <h2 tabindex="-1">Systems</h2>
+          <label for="pos-used">Point of sale system</label>
+          <select id="pos-used" name="pos_used">
+            <option value="">Select one</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+          <label for="pos-name">POS system name</label>
+          <input id="pos-name" name="pos_system" type="text" />
+          <div class="pair">
+            <div>
+              <label for="pos-cost">Monthly POS cost</label>
+              <input id="pos-cost" name="pos_monthly_cost" type="number" inputmode="decimal" min="0" step="0.01" />
+            </div>
+            <div>
+              <label for="pos-rate">Card processing rate</label>
+              <input id="pos-rate" name="pos_processing_rate" type="text" />
+            </div>
+          </div>
+          <label for="pos-end">POS contract end</label>
+          <input id="pos-end" name="pos_contract_end" type="text" />
+          <label for="accounting">Accounting system</label>
+          <select id="accounting" name="accounting_system">
+            <option value="">Select one</option>
+            <option>QuickBooks Online</option>
+            <option>QuickBooks Desktop</option>
+            <option>Other software</option>
+            <option>Paper</option>
+          </select>
+          <div class="pair">
+            <div>
+              <label for="bookkeeper">Outside bookkeeper or CPA</label>
+              <input id="bookkeeper" name="bookkeeper_name" type="text" />
+            </div>
+            <div>
+              <label for="bookkeeper-cost">Their cost</label>
+              <input id="bookkeeper-cost" name="bookkeeper_cost" type="text" />
+            </div>
+          </div>
+          <label for="payroll-provider">Payroll provider</label>
+          <input id="payroll-provider" name="payroll_provider" type="text" />
+          <div class="pair">
+            <div>
+              <label for="reconciler">Who reconciles the bank</label>
+              <input id="reconciler" name="bank_reconciler" type="text" />
+            </div>
+            <div>
+              <label for="reconcile-often">How often</label>
+              <input id="reconcile-often" name="reconcile_frequency" type="text" />
+            </div>
+          </div>
+          <label for="trustee-audit">Trustee audits current?</label>
+          <select id="trustee-audit" name="trustee_audits_current">
+            <option value="">Select one</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Unsure</option>
+          </select>
+          <label for="budget-adopted">Budget adopted?</label>
+          <select id="budget-adopted" name="budget_adopted">
+            <option value="">Select one</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+          <div class="pair">
+            <div>
+              <label for="employees">Employee count</label>
+              <input id="employees" name="employee_count" type="number" inputmode="numeric" min="0" />
+            </div>
+            <div>
+              <label for="volunteers">Volunteer count</label>
+              <input id="volunteers" name="volunteer_count" type="number" inputmode="numeric" min="0" />
+            </div>
+          </div>
+        </div>
+
+        <div data-step="Insurance" hidden>
+          <h2 tabindex="-1">Insurance</h2>
+          <p class="fine">Add a row for each policy you know. Blank rows are fine.</p>
+          {[0, 1, 2, 3, 4, 5].map((row) => (
+            <div class="ins-row" data-ins={row} hidden={row > 0}>
+              <label for={`ins-type-${row}`}>Policy type</label>
+              <select id={`ins-type-${row}`} name={`ins_${row}_type`}>
+                <option value="">Select one</option>
+                {policies.map((policy) => <option>{policy}</option>)}
+              </select>
+              <div class="pair">
+                <div>
+                  <label for={`ins-carrier-${row}`}>Carrier</label>
+                  <input id={`ins-carrier-${row}`} name={`ins_${row}_carrier`} type="text" />
+                </div>
+                <div>
+                  <label for={`ins-agent-${row}`}>Agent</label>
+                  <input id={`ins-agent-${row}`} name={`ins_${row}_agent`} type="text" />
+                </div>
+              </div>
+              <div class="pair">
+                <div>
+                  <label for={`ins-premium-${row}`}>Annual premium</label>
+                  <input id={`ins-premium-${row}`} name={`ins_${row}_premium`} type="number" inputmode="decimal" min="0" step="0.01" />
+                </div>
+                <div>
+                  <label for={`ins-deductible-${row}`}>Deductible</label>
+                  <input id={`ins-deductible-${row}`} name={`ins_${row}_deductible`} type="text" />
+                </div>
+              </div>
+              <div class="pair">
+                <div>
+                  <label for={`ins-limit-${row}`}>Limit</label>
+                  <input id={`ins-limit-${row}`} name={`ins_${row}_limit`} type="text" />
+                </div>
+                <div>
+                  <label for={`ins-renewal-${row}`}>Renewal date</label>
+                  <input id={`ins-renewal-${row}`} name={`ins_${row}_renewal`} type="text" />
+                </div>
+              </div>
+            </div>
+          ))}
+          <button class="btn btn-ghost" id="add-insurance" type="button">Add a policy</button>
+          <label for="claims">Claims in the last 3 years</label>
+          <textarea id="claims" name="insurance_claims" rows="4"></textarea>
+        </div>
+
+        <div data-step="Goals" hidden>
+          <h2 tabindex="-1">Challenges and goals</h2>
+          <label for="challenge-1">Top challenge</label>
+          <input id="challenge-1" name="challenge_1" type="text" />
+          <label for="challenge-2">Second challenge</label>
+          <input id="challenge-2" name="challenge_2" type="text" />
+          <label for="challenge-3">Third challenge</label>
+          <input id="challenge-3" name="challenge_3" type="text" />
+          <label for="tried">What has already been tried</label>
+          <textarea id="tried" name="already_tried" rows="4"></textarea>
+          <fieldset class="choice-set">
+            <legend>Help wanted</legend>
+            {help.map((item) => (
+              <label class="check">
+                <input type="checkbox" name="help_wanted" value={item} />
+                <span>{item}</span>
+              </label>
+            ))}
+          </fieldset>
+          <label for="urgency">Urgency</label>
+          <select id="urgency" name="urgency">
+            <option value="">Select one</option>
+            <option>We can plan this over the next few months</option>
+            <option>We would like a conversation soon</option>
+            <option>Something is urgent</option>
+          </select>
+        </div>
+
+        <div data-step="Documents" hidden>
+          <h2 tabindex="-1">Document checklist</h2>
+          <p>Check what the post can gather. VIA will ask for these after the consultation is underway.</p>
+          <fieldset class="choice-set">
+            <legend>Available documents</legend>
+            {docs.map(([key, label]) => (
+              <label class="check">
+                <input type="checkbox" name="documents_available" value={key} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </fieldset>
+          {financialSnapshotUploads ? (
+            <div>
+              <label for="uploads">Upload copies, if you have them handy</label>
+              <input id="uploads" name="documents" type="file" multiple />
+            </div>
+          ) : (
+            <aside class="notice">
+              <p>
+                This form is not accepting files yet. {formMode === "formspree"
+                  ? "The Formspree address is still the placeholder in src/data/site.ts."
+                  : "The recommended setup for Vercel is Formspree, which is not turned on yet."}{" "}
+                VIA will request the documents after the consultation. Do not email account numbers or passwords.
+              </p>
+            </aside>
+          )}
+        </div>
+
+        <div data-step="Certification" hidden>
+          <h2 tabindex="-1">Certification</h2>
+          <p>
+            VIA uses this information only to assess the post and to decide how to assist it. It is kept for that purpose, it is not sold, and it is not a request for a grant.
+          </p>
+          <label class="check" for="certify">
+            <input id="certify" name="certify" type="checkbox" value="yes" required />
+            <span>I am authorized to share this snapshot, and the answers are true to the best of my knowledge. <span class="req">*</span></span>
+          </label>
+          <div class="pair">
+            <div>
+              <label for="cert-name">Your name <span class="req">*</span></label>
+              <input id="cert-name" name="certifier_name" type="text" required />
+            </div>
+            <div>
+              <label for="cert-title">Title <span class="req">*</span></label>
+              <input id="cert-title" name="certifier_title" type="text" required />
+            </div>
+          </div>
+          <label for="cert-date">Date <span class="req">*</span></label>
+          <input id="cert-date" name="certifier_date" type="date" required />
+        </div>
+
+        <div class="snap-actions">
+          <button class="btn btn-ghost" id="snap-back" type="button" hidden>Back</button>
+          <button class="btn" id="snap-next" type="button">Continue</button>
+          <button class="btn" id="snap-submit" type="submit" hidden>Submit the snapshot</button>
+          <button class="btn btn-ghost" id="snap-clear" type="button">Clear saved draft</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initSnapshot } from "../../scripts/financial-snapshot";
+  initSnapshot();
+</script>

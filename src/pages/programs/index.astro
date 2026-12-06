@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { programs } from "../../data/site";
+---
+
+<Base
+  title="Programs"
+  description="VIA Rebuild, VIA Empower, and VIA Relief are planned charitable programs. They are not open. VIA is in formation and is not accepting donations."
+>
+  <PageHero
+    eyebrow="Programs"
+    title="Three programs. None of them is open."
+    lede="Rebuild, Empower, and Relief are how VIA intends to aim future charitable funds. They are not emergency funds, scholarship funds, or construction grants today."
+    crumbs={[{ label: "Programs" }]}
+  />
+  <section class="section">
+    <div class="wrap card-grid">
+      {
+        programs.map((program) => (
+          <article class="card">
+            <h2>{program.name}</h2>
+            <p>{program.summary}</p>
+            <a class="more" href={`/programs/${program.slug}`}>
+              Read {program.name}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+    <div class="wrap-narrow" style="margin-top: 2rem;">
+      <p>
+        All three sit inside <a href="/divisions/foundation">VIA Foundation</a>, the internal grantmaking design. Grants would be restricted to charitable purposes.
+      </p>
+    </div>
+  </section>
+</Base>

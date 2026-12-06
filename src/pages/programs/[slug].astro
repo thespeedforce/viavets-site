@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Notice from "../../components/Notice.astro";
+import { programs, type Program } from "../../data/site";
+
+export function getStaticPaths() {
+  return programs.map((program) => ({
+    params: { slug: program.slug },
+    props: { program },
+  }));
+}
+
+interface Props {
+  program: Program;
+}
+
+const { program } = Astro.props;
+const others = programs.filter((item) => item.slug !== program.slug);
+---
+
+<Base title={program.name} description={`VIA ${program.name}: ${program.summary} This program is not open. VIA is in formation and is not accepting donations.`}>
+  <PageHero
+    eyebrow="Program"
+    title={program.name}
+    lede={program.summary}
+    crumbs={[{ href: "/programs", label: "Programs" }, { label: program.name }]}
+  />
+  <article class="prose">
+    <div class="wrap-narrow">
+      {program.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <Notice />
+      <h2>Other programs</h2>
+      <div class="related">
+        {
+          others.map((item) => (
+            <a class="btn btn-ghost" href={`/programs/${item.slug}`}>
+              {item.name}
+            </a>
+          ))
+        }
+      </div>
+      <p style="margin-top: 1.5rem;">
+        The grantmaking design lives with <a href="/divisions/foundation">VIA Foundation</a>.
+      </p>
+    </div>
+  </article>
+</Base>

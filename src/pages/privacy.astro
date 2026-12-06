@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { formEndpoint, netlifyForms } from "../data/site";
+---
+
+<Base
+  title="Privacy notice"
+  description="How Veteran Impact Alliance handles information submitted through the forms on viavets.org. VIA is in formation."
+>
+  <PageHero
+    eyebrow="Privacy"
+    title="Privacy notice"
+    lede="This notice covers the forms on this website. It is a plain description of a small site, not a full legal policy."
+    crumbs={[{ label: "Privacy notice" }]}
+  />
+  <article class="prose">
+    <div class="wrap-narrow">
+      <h2>What the forms ask for</h2>
+      <p>
+        The consultation request, the launch list, and the contact form ask for your name, email, and the details you choose to write. The consultation form also asks for your role, the post or chapter, its number if it has one, city, state, a membership range, the areas that are straining the post, how soon you need a call, and a preferred time. Do not send Social Security numbers, medical information, or financial account numbers. The forms cannot take a payment.
+      </p>
+      <h2>Why it is collected</h2>
+      <p>
+        VIA uses a consultation request to prepare an intake call, a launch-list signup to write when the organization’s status changes, and a contact message to answer the question. The Post Financial Snapshot is used only to assess the post and decide where VIA should spend time. It asks for post identity, facility facts, income and expenses, asset and liability balances, systems, insurance, and goals. It does not ask for Social Security numbers, full bank account numbers, or passwords. VIA does not sell this information. A draft of that form stays in the browser until it is submitted.
+      </p>
+      <h2>Who receives it</h2>
+      {
+        netlifyForms ? (
+          <p>
+            The forms are set up for Netlify Forms. After this site is deployed on Netlify, submissions are stored in that Netlify site’s form dashboard, which the people operating VIA can open. Until that deploy, a submission from a local preview does not reach VIA.
+          </p>
+        ) : (
+          <p>
+            Submissions are sent to Formspree at {formEndpoint}. Formspree processes the form and emails the result to the account holder. Their terms and privacy policy apply to that processing.
+          </p>
+        )
+      }
+      <p>
+        The placeholder address in the source is documented in the README. If it has not been replaced and the site is not on Netlify, the form is not a working inbox.
+      </p>
+      <h2>How long it is kept</h2>
+      <p>
+        Messages are kept long enough to respond and, for the launch list, until you ask to be removed or VIA no longer needs the list. Ask to be removed by sending the contact form with the email you used and a request to delete it.
+      </p>
+      <h2>Cookies and analytics</h2>
+      <p>
+        This site does not run its own analytics and does not set a tracking cookie. The host that serves the site may keep ordinary server logs. No advertising pixels are installed.
+      </p>
+      <h2>Children</h2>
+      <p>This site is not directed at children, and the forms are not meant for anyone under 18.</p>
+      <p class="fine">
+        TODO: Have counsel review this notice before VIA relies on it. A public contact email for privacy requests is not published yet.
+      </p>
+    </div>
+  </article>
+</Base>
