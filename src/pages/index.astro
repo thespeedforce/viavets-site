@@ -8,7 +8,9 @@ import {
   founder,
   logo,
   motto,
+  officerRoles,
   positioning,
+  postAssets,
   programs,
   promise,
 } from "../data/site";
@@ -63,8 +65,48 @@ import {
         </article>
         <article class="panel">
           <h3>Generating revenue</h3>
-          <p>Practical ideas the post can use, such as events, hall rentals, sponsorships, and fundraising.</p>
+          <p>Practical ideas the post can use, such as events, hall rentals, sponsorships, and fundraising, and making more of assets the post already has.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="roles-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Support for every role</p>
+        <h2 id="roles-heading">Strengthen officers in the jobs they already hold.</h2>
+        <p>VIA works alongside each position. It does not replace officers or take over the post. <a href="/for-posts#roles">See how this looks for every role</a>.</p>
+      </div>
+      <div class="cover-grid">
+        {
+          officerRoles.map((role) => (
+            <article class="card">
+              <h3>{role.name}</h3>
+              <p>{role.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="assets-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Revenue alongside grants</p>
+        <h2 id="assets-heading">Make the most of your post’s assets.</h2>
+        <p>Grants are one path. Another is helping the post get more from what it already has. The officers stay in charge of every decision.</p>
+      </div>
+      <div class="cover-grid">
+        {
+          postAssets.map((asset) => (
+            <article class="card">
+              <h3>{asset.name}</h3>
+              <p>{asset.text}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>

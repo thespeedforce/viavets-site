@@ -91,6 +91,48 @@ export const consultationAreas = [
   { name: "Community presence", text: "How the town sees the post, and who it is ready to reach." },
 ] as const;
 
+export const officerRoles = [
+  {
+    name: "Adjutants",
+    text: "Marketing and communicating well with members.",
+  },
+  {
+    name: "Quartermasters",
+    text: "Streamlining the post’s financials and optimizing everyday financial processes.",
+  },
+  {
+    name: "Commanders, Senior Vice Commanders, and Junior Vice Commanders",
+    text: "Communicating with members and being the face of the post.",
+  },
+  {
+    name: "House Committee Chairs",
+    text: "Excelling at building improvements and working effectively with canteen managers.",
+  },
+  {
+    name: "Canteen Managers",
+    text: "Pricing products, understanding profit margins, managing inventory, running a POS system, leading people, creating menus, and engaging members and customers so attendance grows.",
+  },
+] as const;
+
+export const postAssets = [
+  {
+    name: "Location",
+    text: "Help seeing what the post’s location makes possible, and how to put that to work for members and the community.",
+  },
+  {
+    name: "Building size",
+    text: "Help making fuller use of the building—its rooms, hall, and capacity—for events, rentals, and post life.",
+  },
+  {
+    name: "Bingo and raffles",
+    text: "Help running bingo, raffles, and similar activities well and within the rules that apply to the post. Those activities are regulated. This site does not set out those rules, and VIA does not replace the officers’ responsibility to follow them.",
+  },
+  {
+    name: "Advertising",
+    text: "Help getting the word out so more members and neighbors know what the post offers.",
+  },
+] as const;
+
 export const mission =
   "Strengthen veteran-serving organizations by empowering officers in their roles, helping posts write grants and generate revenue, and providing operational resources and strategic partnerships.";
 
@@ -179,7 +221,7 @@ export const divisions: Division[] = [
         heading: "What Funding would do",
         paragraphs: [
           "VIA Funding helps posts find grants, write and submit applications alongside the officers, and develop ways to generate revenue—including events, hall rentals, sponsorships, and fundraising.",
-          "The post stays in control of every submission and every dollar. This is help pursuing funding and new revenue. It is not a promise that a grant or a new revenue stream will follow.",
+          "The post stays in control of every submission and every dollar. Revenue work also includes helping the post make more of what it already has—its location, building, advertising, and activities such as bingo and raffles, run well and within the rules. This is not a promise that a grant or a new revenue stream will follow.",
         ],
       },
       {

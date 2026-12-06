@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Form from "../components/Form.astro";
-import { audiences, consultationAreas, promise } from "../data/site";
+import { audiences, consultationAreas, officerRoles, postAssets, promise } from "../data/site";
 ---
 
 <Base
@@ -12,7 +12,7 @@ import { audiences, consultationAreas, promise } from "../data/site";
   <PageHero
     eyebrow="For posts and chapters"
     title="Grant writing, revenue, and stronger officer teams."
-    lede="VIA works alongside your officers. Together you can find grants, write and submit applications, and develop revenue through events, hall rentals, sponsorships, and fundraising. A consultation gives the post a written picture and a practical path. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time."
+    lede="VIA works alongside your officers. Together you can find grants, write and submit applications, and develop revenue through events, hall rentals, sponsorships, fundraising, and making more of the post’s assets. A consultation gives the post a written picture and a practical path. Officers can also send a Post Financial Snapshot so VIA knows where to spend the time."
     crumbs={[{ label: "Post consultation" }]}
   />
 
@@ -52,8 +52,48 @@ import { audiences, consultationAreas, promise } from "../data/site";
         </article>
         <article class="panel">
           <h3>Revenue ideas</h3>
-          <p>Practical ways to generate revenue, such as events, hall rentals, sponsorships, and fundraising, chosen with the officers.</p>
+          <p>Practical ways to generate revenue, such as events, hall rentals, sponsorships, fundraising, and making more of assets the post already has, chosen with the officers.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roles" aria-labelledby="roles-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Support for every role</p>
+        <h2 id="roles-heading">Tools and resources for the people who already hold the chairs.</h2>
+        <p>VIA’s goal is to empower officers, help them work better together, and get the most out of each position. It works alongside them and never replaces them.</p>
+      </div>
+      <div class="cover-grid">
+        {
+          officerRoles.map((role) => (
+            <article class="card">
+              <h3>{role.name}</h3>
+              <p>{role.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="assets-heading" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Make the most of your post’s assets</p>
+        <h2 id="assets-heading">Location, the building, and the activities you already run.</h2>
+        <p>Alongside grant writing, VIA can help the post get more from what it already has. The officers decide what to pursue. Nothing here is a promise of new revenue.</p>
+      </div>
+      <div class="cover-grid">
+        {
+          postAssets.map((asset) => (
+            <article class="card">
+              <h3>{asset.name}</h3>
+              <p>{asset.text}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
